@@ -181,7 +181,7 @@ export default function CampaignDetailPage() {
         </div>
 
         {/* AI Performance Summary Card */}
-        <Card className="border-primary/20 bg-primary/5 dark:bg-primary/10">
+        <Card className="border-border/80 bg-card/70">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-bold text-primary flex items-center gap-2">
               <Sparkles className="h-4 w-4 animate-pulse" />
@@ -198,7 +198,7 @@ export default function CampaignDetailPage() {
         {/* Campaign Metrics Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <MetricCard label="Delivery Rate" value={analytics.deliveryRate} color="text-foreground" />
-          <MetricCard label="Open Rate" value={analytics.openRate} color="text-[#E8C4A2]" />
+          <MetricCard label="Open Rate" value={analytics.openRate} color="text-foreground" />
           <MetricCard label="Click Rate" value={analytics.clickRate} color="text-accent" />
           <MetricCard label="Failure Rate" value={analytics.failureRate} color="text-destructive" />
         </div>
@@ -277,10 +277,10 @@ export default function CampaignDetailPage() {
                         {/* Bullet point indicator */}
                         <div className={cn(
                           "absolute -left-[21px] top-1 h-3.5 w-3.5 rounded-full border border-background flex items-center justify-center shadow-sm",
-                          evt.eventType === "FAILED" ? "bg-red-600" :
-                          evt.eventType === "PURCHASED" ? "bg-emerald-600" :
+                          evt.eventType === "FAILED" ? "bg-white/35" :
+                          evt.eventType === "PURCHASED" ? "bg-white/75" :
                           evt.eventType === "CLICKED" ? "bg-accent" :
-                          evt.eventType === "OPENED" ? "bg-[#B26E54]" : "bg-primary"
+                          evt.eventType === "OPENED" ? "bg-white/55" : "bg-primary"
                         )} />
                         
                         <div className="space-y-0.5">
@@ -327,11 +327,11 @@ export default function CampaignDetailPage() {
                         </div>
                         <span className={cn(
                           "text-[9px] px-2 py-0.5 rounded-full font-bold uppercase shrink-0 text-center tracking-wider",
-                          comm.status === "FAILED" ? "bg-red-50 text-red-700 dark:bg-red-950/20 dark:text-red-400 border border-red-200" :
-                          comm.status === "PURCHASED" ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-400 border border-emerald-200" :
+                          comm.status === "FAILED" ? "bg-white/[0.06] text-foreground border border-white/10" :
+                          comm.status === "PURCHASED" ? "bg-white/[0.06] text-foreground border border-white/10" :
                           comm.status === "CLICKED" ? "bg-accent/10 text-accent border border-accent/20" :
-                          comm.status === "OPENED" ? "bg-[#FDF2EC] text-[#B26E54] border border-[#F8DCCF]" :
-                          comm.status === "DELIVERED" ? "bg-emerald-50/50 text-emerald-700 border border-emerald-100" :
+                          comm.status === "OPENED" ? "bg-white/[0.04] text-muted-foreground border border-white/10" :
+                          comm.status === "DELIVERED" ? "bg-white/[0.04] text-foreground border border-white/10" :
                           "bg-secondary text-muted-foreground border border-border"
                         )}>
                           {comm.status}

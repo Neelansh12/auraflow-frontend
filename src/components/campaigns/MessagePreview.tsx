@@ -17,7 +17,7 @@ interface MessagePreviewProps {
 const CHANNEL_META = {
   EMAIL:     { icon: Mail,          label: "Email Preview",     color: "text-accent"  },
   SMS:       { icon: Smartphone,    label: "SMS Preview",       color: "text-accent" },
-  WHATSAPP:  { icon: MessageSquare, label: "WhatsApp Preview",  color: "text-emerald-700" },
+  WHATSAPP:  { icon: MessageSquare, label: "WhatsApp Preview",  color: "text-primary" },
   PUSH:      { icon: Bell,          label: "Push Notification", color: "text-accent" },
 };
 
@@ -87,12 +87,12 @@ export function MessagePreview({ channel, subject, message, className }: Message
   if (channel === "WHATSAPP") {
     return (
       <div className={cn("rounded-lg border bg-white dark:bg-zinc-900 overflow-hidden shadow-sm", className)}>
-        <div className="bg-[#075e54] px-4 py-3 flex items-center gap-2">
+        <div className="flex items-center gap-2 border-b border-border/70 bg-card/90 px-4 py-3">
           <Icon className="h-4 w-4 text-white" />
-          <span className="text-xs font-medium text-white">{meta.label}</span>
+          <span className="text-xs font-medium text-foreground">{meta.label}</span>
         </div>
-        <div className="p-4 bg-[#ece5dd] dark:bg-zinc-800 min-h-[100px]">
-          <div className="max-w-[80%] bg-white dark:bg-zinc-700 rounded-lg rounded-tl-none px-3 py-2 shadow-sm">
+        <div className="min-h-[100px] bg-[#080808] p-4">
+          <div className="max-w-[80%] rounded-lg rounded-tl-none border border-white/[0.07] bg-[#171717] px-3 py-2 shadow-sm">
             <p className="text-sm leading-relaxed">{message}</p>
             <p className="text-xs text-muted-foreground text-right mt-1">✓✓</p>
           </div>

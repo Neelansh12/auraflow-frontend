@@ -26,15 +26,21 @@ interface FunnelChartProps {
 
 // Colour per stage — design system CRM tones
 const STAGE_COLORS = [
-  "#8a3dabff",   // SENT       — Primary Text (Luxury Dark Grey)
-  "#4B5563",   // DELIVERED  — Secondary Text
-  "#D4AF37",   // OPENED     — Luxury Gold
-  "#E8C4A2",   // CLICKED    — Champagne Peach
-  "#10B981",   // PURCHASED  — Success (Green)
+  "#f5f5f5",
+  "#a1a1aa",
+  "#70707a",
+  "#52525b",
+  "#d4d4d8",
 ];
 
 // Custom tooltip
-function CustomTooltip({ active, payload }: any) {
+function CustomTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: readonly { payload: FunnelStage }[];
+}) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload as FunnelStage;
   return (
@@ -88,7 +94,9 @@ export function FunnelChart({ data, title = "Delivery Funnel", height = 260 }: F
                 dataKey="value"
                 position="right"
                 style={{ fontSize: 11, fill: "currentColor", opacity: 0.7 }}
-                formatter={(v: any) => v.toLocaleString()}
+                formatter={(value: unknown) =>
+                  typeof value === "number" ? value.toLocaleString() : String(value)
+                }
               />
             </Bar>
           </BarChart>

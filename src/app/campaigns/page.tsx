@@ -21,6 +21,24 @@ import { useCampaigns } from "@/hooks/useCampaigns";
 import { showToast } from "@/lib/toast";
 import type { Campaign, CampaignChannel, GeneratedMessage } from "@/lib/types";
 
+interface PendingAudience {
+  query?: string;
+  audienceSize?: number;
+  filter?: Record<string, unknown>;
+  reasoning?: string;
+}
+
+function getPendingAudience(): PendingAudience {
+  if (typeof window === "undefined") return {};
+  const pending = window.sessionStorage.getItem("pendingAudience");
+  if (!pending) return {};
+  try {
+    return JSON.parse(pending) as PendingAudience;
+  } catch {
+    return {};
+  }
+}
+
 const CHANNELS: { value: CampaignChannel; label: string; icon: React.ElementType }[] = [
   { value: "EMAIL", label: "Email", icon: Mail },
   { value: "SMS", label: "SMS", icon: MessageSquare },
@@ -35,10 +53,11 @@ export default function CampaignsPage() {
   const [name, setName] = useState("");
   const [objective, setObjective] = useState("");
   const [channel, setChannel] = useState<CampaignChannel>("EMAIL");
-  const [nlQuery, setNlQuery] = useState("");
-  const [audienceSize, setAudienceSize] = useState(0);
-  const [audienceFilter, setAudienceFilter] = useState<Record<string, any> | undefined>(undefined);
-  const [aiReasoning, setAiReasoning] = useState<string | undefined>(undefined);
+  const [pendingAudience] = useState(getPendingAudience);
+  const [nlQuery, setNlQuery] = useState(pendingAudience.query ?? "");
+  const [audienceSize, setAudienceSize] = useState(pendingAudience.audienceSize ?? 0);
+  const [audienceFilter, setAudienceFilter] = useState<Record<string, unknown> | undefined>(pendingAudience.filter);
+  const [aiReasoning, setAiReasoning] = useState<string | undefined>(pendingAudience.reasoning);
   const [generatedMsg, setGeneratedMsg] = useState<GeneratedMessage | null>(null);
   const [editedSubject, setEditedSubject] = useState("");
   const [editedMessage, setEditedMessage] = useState("");
@@ -50,15 +69,7 @@ export default function CampaignsPage() {
 
   // Pick up audience from Audience Builder page
   useEffect(() => {
-    const pending = sessionStorage.getItem("pendingAudience");
-    if (pending) {
-      const parsed = JSON.parse(pending);
-      setNlQuery(parsed.query ?? "");
-      setAudienceSize(parsed.audienceSize ?? 0);
-      setAudienceFilter(parsed.filter);
-      setAiReasoning(parsed.reasoning);
-      sessionStorage.removeItem("pendingAudience");
-    }
+    window.sessionStorage.removeItem("pendingAudience");
   }, []);
 
   async function generateMessage() {
@@ -137,11 +148,11 @@ export default function CampaignsPage() {
         {/* Form Panel */}
         <div className="lg:col-span-3 space-y-5">
           {step === "launched" && launchedCampaign ? (
-            <Card className="border-emerald-200 bg-emerald-50 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+            <Card className="border-border bg-muted/40">
               <CardContent className="p-6 space-y-3 text-center">
                 <div className="flex justify-center">
-                  <div className="rounded-full bg-emerald-100 dark:bg-emerald-900/30 p-4">
-                    <Send className="h-8 w-8 text-emerald-600" />
+                  <div className="rounded-full bg-white/[0.06] p-4">
+                    <Send className="h-8 w-8 text-foreground" />
                   </div>
                 </div>
                 <p className="text-lg font-bold text-foreground">
@@ -237,9 +248,9 @@ export default function CampaignsPage() {
                     </div>
 
                     {error && (
-                      <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3">
-                        <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                        <p className="text-sm text-red-700">{error}</p>
+                      <div className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                        <AlertCircle className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                        <p className="text-sm text-muted-foreground">{error}</p>
                       </div>
                     )}
 

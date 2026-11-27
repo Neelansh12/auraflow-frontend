@@ -98,9 +98,9 @@ export function CsvDropzone({ onUploadSuccess, type = "customers" }: CsvDropzone
 
   if (state === "success") {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-12 text-center dark:border-emerald-900/40 dark:bg-emerald-950/20">
-        <div className="rounded-full bg-emerald-100 dark:bg-emerald-900/30 p-4">
-          <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-border bg-muted/40 p-12 text-center">
+        <div className="rounded-full bg-white/[0.06] p-4">
+          <CheckCircle2 className="h-8 w-8 text-foreground" />
         </div>
         <div>
           <p className="text-lg font-bold text-foreground">
@@ -171,9 +171,9 @@ export function CsvDropzone({ onUploadSuccess, type = "customers" }: CsvDropzone
           </div>
 
           {fileRejections.length > 0 && (
-            <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3">
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-500 mt-0.5" />
-              <p className="text-sm text-red-700">
+            <div className="flex items-start gap-2 rounded-lg border border-white/10 bg-white/[0.04] p-3">
+              <AlertCircle className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" />
+              <p className="text-sm text-muted-foreground">
                 {fileRejections[0]?.errors[0]?.message ?? "Invalid file"}
               </p>
             </div>
@@ -256,13 +256,13 @@ export function CsvDropzone({ onUploadSuccess, type = "customers" }: CsvDropzone
       )}
 
       {state === "error" && (
-        <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900/40 dark:bg-red-950/20">
-          <AlertCircle className="h-5 w-5 shrink-0 text-red-500 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-lg border border-border bg-muted/40 p-4">
+          <AlertCircle className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
           <div className="flex-1">
-            <p className="text-sm font-semibold text-red-700 dark:text-red-400">Upload Failed</p>
-            <p className="mt-0.5 text-sm text-red-600 dark:text-red-300">{errorMsg}</p>
+            <p className="text-sm font-semibold text-foreground">Upload Failed</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">{errorMsg}</p>
           </div>
-          <button onClick={reset} className="text-red-400 hover:text-red-600">
+          <button onClick={reset} className="text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />
           </button>
         </div>

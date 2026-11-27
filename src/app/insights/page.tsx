@@ -12,6 +12,10 @@ import { TrendingUp, TrendingDown, Minus, Sparkles, AlertTriangle, Calendar, Fil
 import { cn } from "@/lib/utils";
 import { showToast } from "@/lib/toast";
 
+function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : "An unexpected error occurred";
+}
+
 export default function InsightsPage() {
   const [report, setReport] = useState<IntelligenceReport | null>(null);
   const [history, setHistory] = useState<{ _id: string; generatedAt: string }[]>([]);
@@ -25,7 +29,7 @@ export default function InsightsPage() {
     try {
       const res = await get<{ success: boolean; data: { _id: string; generatedAt: string }[] }>("/insights/history");
       setHistory(res.data);
-    } catch (e) {
+    } catch (e: unknown) {
       console.error("Failed to load report history", e);
     } finally {
       setHistoryLoading(false);
@@ -42,14 +46,17 @@ export default function InsightsPage() {
         if (res.data) {
           setReport(res.data);
         }
-      } catch (e: any) {
+      } catch (e: unknown) {
         console.error("Failed to fetch recent report", e);
       } finally {
         setLoading(false);
       }
     }
-    init();
-    loadHistory();
+    const timeout = window.setTimeout(() => {
+      void init();
+      void loadHistory();
+    }, 0);
+    return () => window.clearTimeout(timeout);
   }, []);
 
   // Generate a brand new report
@@ -61,8 +68,8 @@ export default function InsightsPage() {
       setReport(res.data);
       await loadHistory(); // refresh the history sidebar
       showToast("Insight generated successfully", "success");
-    } catch (e: any) {
-      setError(e.message || "Failed to generate report");
+    } catch (e: unknown) {
+      setError(getErrorMessage(e) || "Failed to generate report");
     } finally {
       setLoading(false);
     }
@@ -75,16 +82,16 @@ export default function InsightsPage() {
     try {
       const res = await get<{ success: boolean; data: IntelligenceReport }>(`/insights/${id}`);
       setReport(res.data);
-    } catch (e: any) {
-      setError(e.message || "Failed to load report");
+    } catch (e: unknown) {
+      setError(getErrorMessage(e) || "Failed to load report");
     } finally {
       setLoading(false);
     }
   }
 
   const TrendIcon = ({ trend }: { trend: string }) => {
-    if (trend === "up") return <TrendingUp className="h-4 w-4 text-green-600" />;
-    if (trend === "down") return <TrendingDown className="h-4 w-4 text-red-600" />;
+    if (trend === "up") return <TrendingUp className="h-4 w-4 text-foreground" />;
+    if (trend === "down") return <TrendingDown className="h-4 w-4 text-muted-foreground" />;
     return <Minus className="h-4 w-4 text-muted-foreground" />;
   };
 
@@ -138,10 +145,10 @@ export default function InsightsPage() {
               )}
 
               {report.riskAlert && (
-                <Card className="border-orange-300 bg-orange-50 dark:bg-orange-950/20">
+                <Card className="border-border bg-muted/40">
                   <CardContent className="pt-4 flex gap-3">
-                    <AlertTriangle className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
-                    <p className="text-sm text-orange-800 dark:text-orange-200">{report.riskAlert}</p>
+                    <AlertTriangle className="h-5 w-5 text-foreground shrink-0 mt-0.5" />
+                    <p className="text-sm text-muted-foreground">{report.riskAlert}</p>
                   </CardContent>
                 </Card>
               )}
@@ -160,9 +167,9 @@ export default function InsightsPage() {
                                        insight.trend === "down";
                     
                     const riskLevel = isHighRisk ? "HIGH" : insight.trend === "stable" ? "MEDIUM" : "LOW";
-                    const riskColor = isHighRisk ? "text-red-800 bg-red-50 border-red-200 dark:bg-red-950/30 dark:text-red-300" :
-                                      insight.trend === "stable" ? "text-amber-800 bg-amber-50 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300" :
-                                      "text-emerald-800 bg-emerald-50 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300";
+                    const riskColor = isHighRisk ? "text-foreground bg-white/[0.06] border-white/10" :
+                                      insight.trend === "stable" ? "text-muted-foreground bg-white/[0.04] border-white/10" :
+                                      "text-foreground bg-white/[0.06] border-white/10";
 
                     return (
                       <Card key={i} className="border border-border bg-card rounded-lg overflow-hidden h-full flex flex-col justify-between hover:shadow-md transition-shadow">
@@ -217,7 +224,7 @@ export default function InsightsPage() {
                         <div className="px-6 py-4 bg-secondary/50 border-t border-border flex items-center justify-between text-xs text-muted-foreground shrink-0 rounded-b-lg">
                           <span className="font-medium">Gemini Engine</span>
                           <span className="flex items-center gap-1.5 font-bold text-foreground">
-                            Status: <span className="text-emerald-700 dark:text-emerald-400 font-extrabold text-xs">AI Insight Ready</span>
+                            Status: <span className="text-foreground font-extrabold text-xs">AI Insight Ready</span>
                           </span>
                         </div>
                       </Card>

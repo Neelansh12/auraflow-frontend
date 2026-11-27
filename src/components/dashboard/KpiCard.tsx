@@ -62,16 +62,16 @@ export function KpiCard({
 
         {delta !== undefined && (
           <div className="mt-1.5 flex items-center gap-1">
-            {isPositive && <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />}
-            {isNegative && <TrendingDown className="h-3.5 w-3.5 text-red-500" />}
+            {isPositive && <TrendingUp className="h-3.5 w-3.5 text-foreground" />}
+            {isNegative && <TrendingDown className="h-3.5 w-3.5 text-muted-foreground" />}
             {!isPositive && !isNegative && (
               <Minus className="h-3.5 w-3.5 text-muted-foreground" />
             )}
             <span
               className={cn(
                 "text-xs font-medium",
-                isPositive && "text-emerald-600 dark:text-emerald-400",
-                isNegative && "text-red-600 dark:text-red-400",
+                isPositive && "text-foreground",
+                isNegative && "text-muted-foreground",
                 !isPositive && !isNegative && "text-muted-foreground"
               )}
             >

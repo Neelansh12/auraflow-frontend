@@ -86,11 +86,11 @@ export default function AudiencePage() {
         )}
 
         {error && (
-          <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900/40 dark:bg-red-950/20">
-            <AlertCircle className="h-4 w-4 shrink-0 text-red-500 mt-0.5" />
+          <div className="flex items-start gap-3 rounded-lg border border-border bg-muted/40 p-4">
+            <AlertCircle className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-red-700 dark:text-red-400">Audience Build Failed</p>
-              <p className="mt-0.5 text-sm text-red-600 dark:text-red-300">{error}</p>
+              <p className="text-sm font-semibold text-foreground">Audience Build Failed</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">{error}</p>
             </div>
           </div>
         )}

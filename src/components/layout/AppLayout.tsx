@@ -41,24 +41,24 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen w-full relative">
       {!isLanding && <Sidebar />}
-      <div className={cn("flex-1 flex flex-col min-h-screen", !isLanding && "ml-60")}>
+      <div className={cn("flex-1 flex flex-col min-h-screen min-w-0", !isLanding && "pb-20 md:ml-64 md:pb-0")}>
         {children}
       </div>
 
       {/* Floating Toasts container */}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-20 right-4 z-50 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2 pointer-events-none md:bottom-4">
         {toasts.map((t) => (
           <div
             key={t.id}
             className={cn(
-              "flex items-start gap-3 p-4 rounded-lg border shadow-lg bg-background text-foreground pointer-events-auto border-border/80 transition-all duration-300",
-              t.type === "success" && "border-l-4 border-l-emerald-500",
-              t.type === "error" && "border-l-4 border-l-red-500",
+              "flex items-start gap-3 rounded-xl border border-border/80 bg-popover/90 p-4 text-foreground shadow-2xl backdrop-blur-xl pointer-events-auto transition-all duration-300",
+              t.type === "success" && "border-l-4 border-l-white/50",
+              t.type === "error" && "border-l-4 border-l-white/25",
               t.type === "info" && "border-l-4 border-l-accent"
             )}
           >
-            {t.type === "success" && <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />}
-            {t.type === "error" && <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />}
+            {t.type === "success" && <CheckCircle2 className="h-5 w-5 text-foreground shrink-0" />}
+            {t.type === "error" && <AlertCircle className="h-5 w-5 text-muted-foreground shrink-0" />}
             {t.type === "info" && <Info className="h-5 w-5 text-accent shrink-0" />}
             
             <div className="flex-1 text-sm font-medium pr-2 text-left">{t.message}</div>

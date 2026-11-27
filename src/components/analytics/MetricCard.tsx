@@ -15,7 +15,7 @@ interface MetricCardProps {
 }
 
 export function MetricCard({
-  label, value, color = "text-primary",
+  label, value, color = "text-foreground",
   trend, subtitle, className,
 }: MetricCardProps) {
   return (
@@ -35,8 +35,8 @@ export function MetricCard({
         {/* Trend icon */}
         {trend && (
           <div className="flex justify-center mt-1">
-            {trend === "up"      && <TrendingUp   className="h-3.5 w-3.5 text-green-500" />}
-            {trend === "down"    && <TrendingDown  className="h-3.5 w-3.5 text-red-500"   />}
+            {trend === "up"      && <TrendingUp   className="h-3.5 w-3.5 text-foreground" />}
+            {trend === "down"    && <TrendingDown  className="h-3.5 w-3.5 text-muted-foreground" />}
             {trend === "neutral" && <Minus         className="h-3.5 w-3.5 text-muted-foreground" />}
           </div>
         )}

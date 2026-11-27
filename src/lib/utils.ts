@@ -45,9 +45,9 @@ export function timeAgo(dateString: string): string {
 export function statusColor(status: string): string {
   const map: Record<string, string> = {
     ACTIVE: "bg-accent/10 text-accent border-accent/20",
-    COMPLETED: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/20 dark:text-emerald-400",
+    COMPLETED: "bg-white/[0.06] text-foreground border-white/10",
     DRAFT: "bg-secondary text-muted-foreground border-border",
-    FAILED: "bg-red-50 text-red-800 border-red-200 dark:bg-red-950/20 dark:text-red-400",
+    FAILED: "bg-white/[0.06] text-foreground border-white/10",
   };
   return map[status] ?? map["DRAFT"];
 }
@@ -55,8 +55,8 @@ export function statusColor(status: string): string {
 /** Insight type → color accent */
 export function insightTypeColor(type: string): string {
   const map: Record<string, string> = {
-    opportunity: "text-emerald-600 dark:text-emerald-400",
-    risk: "text-red-600 dark:text-red-400",
+    opportunity: "text-foreground",
+    risk: "text-muted-foreground",
     trend: "text-accent",
     strength: "text-foreground",
   };

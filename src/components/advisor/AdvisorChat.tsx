@@ -41,7 +41,7 @@ export function AdvisorChat({ messages, input, loading, onInput, onSend }: Advis
   return (
     <div className="flex flex-col h-full">
       {/* Message Thread */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 space-y-4 overflow-y-auto rounded-2xl border border-border/80 bg-card/50 p-4 shadow-inner backdrop-blur-xl">
         {messages.map((msg, i) => (
           <div
             key={i}
@@ -67,8 +67,8 @@ export function AdvisorChat({ messages, input, loading, onInput, onSend }: Advis
               className={cn(
                 "max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-relaxed",
                 msg.role === "ai"
-                  ? "bg-muted text-foreground rounded-tl-sm"
-                  : "bg-primary text-primary-foreground rounded-tr-sm"
+                  ? "rounded-tl-sm border border-white/[0.07] bg-white/[0.045] text-foreground"
+                  : "rounded-tr-sm bg-primary text-primary-foreground shadow-[0_8px_24px_rgba(255,255,255,0.08)]"
               )}
             >
               {/* Render line-breaks from Gemini response */}
@@ -79,12 +79,13 @@ export function AdvisorChat({ messages, input, loading, onInput, onSend }: Advis
                 </span>
               ))}
               <p
+                suppressHydrationWarning
                 className={cn(
                   "text-xs mt-1.5",
                   msg.role === "ai" ? "text-muted-foreground" : "text-primary-foreground/70"
                 )}
               >
-                {msg.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                {msg.timestamp.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }).toUpperCase()}
               </p>
             </div>
           </div>
@@ -114,7 +115,7 @@ export function AdvisorChat({ messages, input, loading, onInput, onSend }: Advis
       </div>
 
       {/* Input Bar */}
-      <div className="border-t p-4 flex gap-3 items-end bg-card">
+      <div className="mt-3 flex items-end gap-3 rounded-2xl border border-border/80 bg-card/75 p-3 backdrop-blur-xl">
         <Textarea
           placeholder="Ask about your customers, campaigns, or strategy… (Shift+Enter for new line)"
           value={input}

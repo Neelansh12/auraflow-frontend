@@ -7,17 +7,17 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
+  --font-heading: var(--font-heading-family);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -27,6 +27,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -57,180 +58,279 @@
 }
 
 :root {
-  --font-sans: var(--font-outfit), sans-serif;
-  --background: #FAFAFA;
-  --foreground: #1F2937;
-  --card: #FFFFFF;
-  --card-foreground: #1F2937;
-  --popover: #FFFFFF;
-  --popover-foreground: #1F2937;
-  --primary: #1F2937;
-  --primary-foreground: #FAFAFA;
-  --secondary: #F3F4F6;
-  --secondary-foreground: #1F2937;
-  --muted: #F3F4F6;
-  --muted-foreground: #4B5563;
-  --accent: #D4AF37;
-  --accent-foreground: #FFFFFF;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #D4AF37;
-  --radius: 0.5rem;
-  
-  /* Brand specific color palette */
-  --brand-accent: #D4AF37;
-  --brand-accent-foreground: #FFFFFF;
-  --success: #10B981;
-  --success-foreground: #FFFFFF;
-  --warning: #D4AF37;
-  --warning-foreground: #FFFFFF;
-  --danger: #EF4444;
-  --danger-foreground: #FFFFFF;
+  color-scheme: dark;
+  --font-body: "Georgia Pro", Georgia, serif;
+  --font-heading-family: "Bell MT", "Bell MT Std", Georgia, serif;
+  --background: #050505;
+  --foreground: #f5f5f5;
+  --card: #0d0d0d;
+  --card-foreground: #f5f5f5;
+  --popover: #101010;
+  --popover-foreground: #f5f5f5;
+  --primary: #f5f5f5;
+  --primary-foreground: #090909;
+  --secondary: #151515;
+  --secondary-foreground: #ececef;
+  --muted: #141414;
+  --muted-foreground: #a1a1aa;
+  --accent: #e4e4e7;
+  --accent-foreground: #090909;
+  --destructive: #d4d4d8;
+  --destructive-foreground: #fff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #f5f5f5;
+  --radius: 0.875rem;
 
-  --sidebar: #F9FAFB;
-  --sidebar-foreground: #1F2937;
-  --sidebar-primary: #D4AF37;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F3F4F6;
-  --sidebar-accent-foreground: #1F2937;
-  --sidebar-border: #E5E7EB;
-  --sidebar-ring: #D4AF37;
+  --brand-accent: #f5f5f5;
+  --brand-accent-foreground: #090909;
+  --success: #d4d4d8;
+  --success-foreground: #090909;
+  --warning: #a1a1aa;
+  --warning-foreground: #090909;
+  --danger: #d4d4d8;
+  --danger-foreground: #090909;
+
+  --chart-1: #f5f5f5;
+  --chart-2: #a1a1aa;
+  --chart-3: #66666f;
+  --chart-4: #d4d4d8;
+  --chart-5: #71717a;
+
+  --sidebar: #080808;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #f5f5f5;
+  --sidebar-primary-foreground: #090909;
+  --sidebar-accent: rgba(255, 255, 255, 0.055);
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-ring: #f5f5f5;
 }
 
-.dark {
-  --font-sans: var(--font-outfit), sans-serif;
-  --background: #111827;
-  --foreground: #F9FAFB;
-  --card: #1F2937;
-  --card-foreground: #F9FAFB;
-  --popover: #1F2937;
-  --popover-foreground: #F9FAFB;
-  --primary: #F9FAFB;
-  --primary-foreground: #111827;
-  --secondary: #374151;
-  --secondary-foreground: #F9FAFB;
-  --muted: #374151;
-  --muted-foreground: #9CA3AF;
-  --accent: #D4AF37;
-  --accent-foreground: #111827;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --border: #374151;
-  --input: #374151;
-  --ring: #D4AF37;
-  --radius: 0.5rem;
-  
-  /* Brand specific color palette */
-  --brand-accent: #D4AF37;
-  --brand-accent-foreground: #111827;
-  --success: #10B981;
-  --success-foreground: #FFFFFF;
-  --warning: #D4AF37;
-  --warning-foreground: #FFFFFF;
-  --danger: #EF4444;
-  --danger-foreground: #FFFFFF;
-
-  --sidebar: #1F2937;
-  --sidebar-foreground: #F9FAFB;
-  --sidebar-primary: #D4AF37;
-  --sidebar-primary-foreground: #111827;
-  --sidebar-accent: #374151;
-  --sidebar-accent-foreground: #F9FAFB;
-  --sidebar-border: #374151;
-  --sidebar-ring: #D4AF37;
+:root:not(.dark) {
+  color-scheme: light;
+  --background: #f5f5f5;
+  --foreground: #171717;
+  --card: #fff;
+  --card-foreground: #171717;
+  --popover: #fff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fff;
+  --secondary: #ededed;
+  --secondary-foreground: #171717;
+  --muted: #ededed;
+  --muted-foreground: #626269;
+  --accent: #404040;
+  --accent-foreground: #fff;
+  --border: rgba(23, 23, 23, 0.12);
+  --input: rgba(23, 23, 23, 0.16);
+  --ring: #525252;
+  --sidebar: #fff;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: rgba(23, 23, 23, 0.05);
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: rgba(23, 23, 23, 0.1);
+  --sidebar-ring: #525252;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  [data-slot="card-title"] {
+    font-family: var(--font-heading-family);
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+    background-image:
+      radial-gradient(ellipse at 16% -12%, rgba(255, 255, 255, 0.025), transparent 38%),
+      radial-gradient(ellipse at 92% 18%, rgba(255, 255, 255, 0.025), transparent 34%);
+    background-attachment: fixed;
+    font-feature-settings: "ss01" on, "cv11" on;
+    text-rendering: optimizeLegibility;
+  }
+
+  :root:not(.dark) body {
+    background-image: none;
+  }
+
+  ::selection {
+    color: #090909;
+    background: #f5f5f5;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    transition-duration: 180ms;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  select option {
+    color: var(--foreground);
+    background: var(--popover);
   }
 }
 
-/* Typography Hierarchy matching Inter SaaS rules */
+[data-slot="card"] {
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.018) 72%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 18px 48px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+[data-slot="card"]:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 22px 54px rgba(0, 0, 0, 0.26);
+}
+
+:root:not(.dark) [data-slot="card"] {
+  border-color: rgba(23, 23, 23, 0.09);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(250, 250, 250, 0.92));
+  box-shadow: 0 14px 36px rgba(23, 23, 23, 0.055);
+}
+
+[data-slot="input"],
+[data-slot="textarea"],
+select {
+  border-color: var(--input);
+  background-color: rgba(255, 255, 255, 0.035);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+[data-slot="input"]:focus,
+[data-slot="textarea"]:focus,
+select:focus {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+table thead {
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 .font-hero {
+  font-family: var(--font-heading-family);
   font-weight: 700;
+  letter-spacing: -0.045em;
 }
+
 .font-heading-saas {
+  font-family: var(--font-heading-family);
   font-weight: 600;
+  letter-spacing: -0.025em;
 }
+
 .font-card-saas {
+  font-family: var(--font-heading-family);
   font-weight: 500;
 }
+
 .font-desc-saas {
   font-weight: 400;
 }
 
-/* Custom Loyalty Tier Badges */
 .bg-platinum-badge {
-  background-color: rgba(229, 228, 226, 0.2);
+  background-color: rgba(255, 255, 255, 0.08);
 }
+
 .text-platinum-text {
-  color: #374151;
+  color: #e4e4e7;
 }
+
 .border-platinum-border {
-  border-color: #E5E4E2;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .bg-gold-badge {
-  background-color: rgba(212, 175, 55, 0.15);
+  background-color: rgba(255, 255, 255, 0.08);
 }
+
 .text-gold-text {
-  color: #A17A0E;
+  color: #f5f5f5;
 }
+
 .border-gold-border {
-  border-color: #D4AF37;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .bg-silver-badge {
-  background-color: rgba(191, 197, 205, 0.2);
+  background-color: rgba(161, 161, 170, 0.1);
 }
+
 .text-silver-text {
-  color: #374151;
+  color: #c4c4cc;
 }
+
 .border-silver-border {
-  border-color: #BFC5CD;
+  border-color: rgba(161, 161, 170, 0.24);
 }
 
 .bg-bronze-badge {
-  background-color: rgba(184, 115, 51, 0.15);
-}
-.text-bronze-text {
-  color: #8A4E1B;
-}
-.border-bronze-border {
-  border-color: #B87333;
+  background-color: rgba(255, 255, 255, 0.045);
 }
 
-/* Dark mode overrides for loyalty badges text readability */
-.dark .text-platinum-text {
-  color: #F3F4F6;
+.text-bronze-text {
+  color: #a1a1aa;
 }
-.dark .bg-platinum-badge {
-  background-color: rgba(229, 228, 226, 0.15);
+
+.border-bronze-border {
+  border-color: rgba(255, 255, 255, 0.12);
 }
-.dark .text-gold-text {
-  color: #F5D061;
-}
-.dark .bg-gold-badge {
-  background-color: rgba(212, 175, 55, 0.15);
-}
-.dark .text-silver-text {
-  color: #E5E7EB;
-}
-.dark .bg-silver-badge {
-  background-color: rgba(191, 197, 205, 0.15);
-}
-.dark .text-bronze-text {
-  color: #E8A36E;
-}
-.dark .bg-bronze-badge {
-  background-color: rgba(184, 115, 51, 0.15);
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

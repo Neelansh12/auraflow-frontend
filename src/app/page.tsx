@@ -69,10 +69,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       {/* Header / Navbar */}
-      <header className="border-b border-border bg-card/60 backdrop-blur-md sticky top-0 z-50">
+      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-2xl">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary shadow-[0_0_24px_rgba(255,255,255,0.08)]">
               <Sparkles className="h-4 w-4 text-primary-foreground" />
             </div>
             <span className="text-base font-bold tracking-tight text-foreground">
@@ -91,35 +91,35 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-24 md:py-32 border-b border-border/40 bg-gradient-to-b from-amber-50/20 via-background to-background dark:from-zinc-900/30 dark:via-background dark:to-background">
+      <section className="relative overflow-hidden border-b border-border/50 bg-background py-24 md:py-32">
         {/* Decorative background glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-[#E8C4A2]/30 via-[#D4AF37]/10 to-transparent rounded-full blur-[100px] pointer-events-none -z-10" />
+        <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[280px] w-[480px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.035),transparent_68%)] blur-3xl" />
 
         <div className="max-w-4xl mx-auto px-6 text-center space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100/90 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold tracking-wider uppercase animate-fade-in shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-[#D4AF37]" /> AI-Powered Customer Intelligence
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <Sparkles className="h-3.5 w-3.5 text-primary" /> AI-Powered Customer Intelligence
           </div>
 
           <div className="space-y-4">
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground animate-fade-in">
+            <h1 className="text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl md:text-8xl">
               AuraFlow
             </h1>
-            <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-[#D4AF37] font-extrabold max-w-xl mx-auto">
+            <p className="mx-auto max-w-xl text-xs font-semibold uppercase tracking-[0.22em] text-primary sm:text-sm">
               CRM Platform for Beauty Brands
             </p>
           </div>
 
-          <p className="text-base md:text-lg text-foreground max-w-2xl mx-auto leading-relaxed font-medium">
+          <p className="mx-auto max-w-2xl text-base font-normal leading-relaxed text-muted-foreground md:text-lg">
             Transform customer transactions into personalized brand journeys. Segment cohorts with natural language, generate Gemini campaign copy, and track real-time delivery conversion funnels.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link href="/dashboard">
-              <Button size="lg" className="h-12 px-8 text-sm font-bold bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-white transition-all shadow-md rounded-md cursor-pointer flex items-center border-0">
+              <Button size="lg" className="h-12 rounded-xl border-0 px-8 text-sm font-semibold shadow-[0_8px_28px_rgba(255,255,255,0.08)]">
                 Enter Demo <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
-            <Button variant="outline" size="lg" onClick={scrollFeatures} className="h-12 px-8 text-sm font-bold border border-border bg-white dark:bg-zinc-800 text-foreground hover:bg-muted rounded-md cursor-pointer flex items-center">
+              <Button variant="outline" size="lg" onClick={scrollFeatures} className="h-12 rounded-xl border-white/12 bg-white/[0.035] px-8 text-sm font-medium hover:bg-white/[0.07]">
               Explore Features
             </Button>
           </div>
@@ -127,36 +127,36 @@ export default function Home() {
       </section>
 
       {/* Feature Cards Grid */}
-      <section id="features" className="py-24 max-w-6xl mx-auto px-6 space-y-16 border-b border-border/30">
+      <section id="features" className="mx-auto max-w-6xl space-y-14 border-b border-border/30 px-6 py-24">
         <div className="text-center space-y-3">
-          <h2 className="text-xl md:text-2xl uppercase tracking-[0.2em] font-extrabold text-foreground">AI-Driven Capabilities</h2>
-          <p className="text-xs uppercase tracking-[0.15em] text-[#D4AF37] font-bold max-w-md mx-auto">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">AI-Driven Capabilities</h2>
+          <p className="mx-auto max-w-md text-xs font-medium uppercase tracking-[0.14em] text-primary">
             Bespoke campaign generation, intelligent cohort parsing, and active advisor summaries.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => {
             const Icon = f.icon;
             return (
-              <div key={i} className="group p-6 rounded-lg border border-border bg-card transition-all duration-300 hover:border-accent hover:shadow-md hover:shadow-accent/5">
-                <div className="h-10 w-10 rounded-lg bg-accent/10 border border-accent/20 text-accent flex items-center justify-center mb-4 transition-transform group-hover:scale-105">
-                  <Icon className="h-5 w-5 text-[#D4AF37]" />
+              <div key={i} className="group rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-transform group-hover:scale-105">
+                  <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-2">{f.title}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed font-medium">{f.desc}</p>
+                <h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground">{f.title}</h3>
+                <p className="text-sm font-normal leading-relaxed text-muted-foreground">{f.desc}</p>
               </div>
             );
           })}
 
           {/* Highlight demo capability card */}
-          <div className="p-6 rounded-lg border border-dashed border-accent/40 bg-accent/[0.03] flex flex-col justify-between">
+          <div className="flex flex-col justify-between rounded-2xl border border-dashed border-primary/30 bg-primary/[0.025] p-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-accent/10 text-accent text-[9px] font-bold uppercase tracking-widest">
+              <div className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-widest text-primary">
                 Evaluator Entry
               </div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Instant Sandbox Testing</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed font-medium">
+              <h3 className="text-sm font-semibold tracking-tight text-foreground">Instant Sandbox Testing</h3>
+              <p className="text-sm font-normal leading-relaxed text-muted-foreground">
                 Test data imports and active messaging flows in seconds using our pre-compiled CSV customer datasets included in the dashboard.
               </p>
             </div>
@@ -172,17 +172,17 @@ export default function Home() {
       {/* How It Works Section */}
       <section className="py-24 max-w-6xl mx-auto px-6 space-y-16">
         <div className="text-center space-y-3">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Campaign Flow Progression</h2>
+          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Campaign Flow Progression</h2>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
             From importing data to live checkouts, experience the entire lifecycle of event-driven CRM messaging.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-5">
           {STEPS.map((s, i) => (
-            <div key={i} className="space-y-4 relative">
-              <div className="text-4xl font-extrabold text-primary/15 tracking-tight font-mono">{s.step}</div>
-              <h3 className="text-sm font-bold text-foreground">{s.title}</h3>
+            <div key={i} className="relative space-y-3 rounded-2xl border border-border/70 bg-white/[0.02] p-5">
+              <div className="font-mono text-2xl font-medium tracking-tight text-primary/70">{s.step}</div>
+              <h3 className="text-sm font-semibold text-foreground">{s.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
             </div>
           ))}
@@ -190,7 +190,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-border bg-card py-12">
+      <footer className="mt-auto border-t border-border/80 bg-card/60 py-10 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2">
             <div className="flex h-6 w-6 items-center justify-center rounded bg-primary/10 text-primary">

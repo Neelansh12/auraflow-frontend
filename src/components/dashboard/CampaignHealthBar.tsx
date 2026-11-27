@@ -33,14 +33,14 @@ export function CampaignHealthBar({ campaigns, isLoading = false }: CampaignHeal
     {
       label: "Completed",
       count: campaigns.filter((c) => c.status === "COMPLETED").length,
-      barColor: "bg-emerald-600",
-      dotColor: "bg-emerald-600",
+      barColor: "bg-white/45",
+      dotColor: "bg-white/45",
     },
     {
       label: "Failed",
       count: campaigns.filter((c) => c.status === "FAILED").length,
-      barColor: "bg-red-600",
-      dotColor: "bg-red-600",
+      barColor: "bg-white/35",
+      dotColor: "bg-white/35",
     },
   ];
 

@@ -1,10 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip,
   ResponsiveContainer, Cell
@@ -14,26 +13,18 @@ import { MetricCard } from "@/components/analytics/MetricCard";
 import { CampaignSelector } from "@/components/analytics/CampaignSelector";
 
 const COLORS = [
-  "#8a3dabff",   // SENT/DELIVERY — Primary Color
-  "#4B5563",   // DELIVERED  — Secondary Text
-  "#D4AF37",   // OPENED     — Luxury Gold
-  "#E8C4A2",   // CLICKED    — Champagne Peach
-  "#10B981",   // PURCHASED  — Success (Green)
+  "#f5f5f5",
+  "#a1a1aa",
+  "#70707a",
+  "#d4d4d8",
+  "#52525b",
 ];
 
 export default function AnalyticsPage() {
   const { campaigns } = useCampaigns();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { analytics, isLoading } = useAnalytics(selectedId);
-  const [lastUpdated, setLastUpdated] = useState<string>("");
-
-  useEffect(() => {
-    if (analytics) {
-      setLastUpdated(new Date().toLocaleTimeString());
-    } else {
-      setLastUpdated("");
-    }
-  }, [analytics]);
+  const lastUpdated = analytics ? new Date().toLocaleTimeString() : "";
 
   const funnelData = analytics
     ? [
@@ -99,7 +90,12 @@ export default function AnalyticsPage() {
                 <BarChart data={rateData}>
                   <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 12 }} unit="%" />
-                  <Tooltip formatter={(v: any) => [`${v}%`, "Rate"]} />
+                  <Tooltip
+                    formatter={(value) => [
+                      `${typeof value === "number" ? value : String(value)}%`,
+                      "Rate",
+                    ]}
+                  />
                   <Bar dataKey="rate" radius={0}>
                     {rateData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                   </Bar>

@@ -13,18 +13,18 @@ interface CampaignStatusBadgeProps {
 const STATUS_STYLES: Record<string, string> = {
   DRAFT:     "bg-secondary text-muted-foreground border-border",
   ACTIVE:    "bg-accent/10 text-accent border-accent/20",
-  COMPLETED: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/20 dark:text-emerald-400",
-  FAILED:    "bg-red-50 text-red-800 border-red-200 dark:bg-red-950/20 dark:text-red-400",
+  COMPLETED: "bg-white/[0.06] text-foreground border-white/10",
+  FAILED:    "bg-white/[0.06] text-foreground border-white/10",
   PENDING:   "bg-secondary text-muted-foreground border-border",
   SENT:      "bg-secondary text-muted-foreground border-border",
-  DELIVERED: "bg-emerald-50/50 text-emerald-700 border-emerald-100",
-  OPENED:    "bg-[#FDF2EC] text-[#B26E54] border-[#F8DCCF]",
+  DELIVERED: "bg-white/[0.04] text-foreground border-white/10",
+  OPENED:    "bg-white/[0.04] text-muted-foreground border-white/10",
   CLICKED:   "bg-accent/10 text-accent border-accent/20",
-  PURCHASED: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/20 dark:text-emerald-400",
+  PURCHASED: "bg-white/[0.06] text-foreground border-white/10",
 };
 
 export function CampaignStatusBadge({ status, className }: CampaignStatusBadgeProps) {
-  const styles = STATUS_STYLES[status] ?? "bg-gray-100 text-gray-700";
+  const styles = STATUS_STYLES[status] ?? "bg-white/[0.04] text-muted-foreground border-white/10";
 
   return (
     <Badge

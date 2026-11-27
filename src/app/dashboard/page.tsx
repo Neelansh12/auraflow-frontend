@@ -43,7 +43,7 @@ export default function DashboardPage() {
           value: totalCampaigns.toString(),
           desc: `${activeCampaigns} active currently`,
           icon: Megaphone,
-          color: "text-[#E8C4A2] bg-[#E8C4A2]/10 border-[#E8C4A2]/20 dark:bg-[#E8C4A2]/15 dark:text-[#E8C4A2]",
+          color: "text-primary bg-primary/10 border-primary/15",
         },
         {
           title: "Total Revenue",
@@ -57,7 +57,7 @@ export default function DashboardPage() {
           value: `${avgEngagementRate.toFixed(1)}%`,
           desc: "Average message conversion",
           icon: Percent,
-          color: "text-[#E8C4A2] bg-[#E8C4A2]/10 border-[#E8C4A2]/20 dark:bg-[#E8C4A2]/15 dark:text-[#E8C4A2]",
+          color: "text-primary bg-primary/10 border-primary/15",
         },
       ]
       : [];

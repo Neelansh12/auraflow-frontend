@@ -55,7 +55,7 @@ export function SegmentCard({ query, result, onLaunchCampaign, className }: Segm
           <div className="rounded-lg border border-primary/10 bg-primary/5 p-4 dark:bg-primary/10/20">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-1">Target Definition</span>
             <p className="text-sm font-medium text-foreground italic leading-relaxed">
-              "{query}"
+              &ldquo;{query}&rdquo;
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export function SegmentCard({ query, result, onLaunchCampaign, className }: Segm
           </div>
 
           {audienceSize === 0 && (
-            <div className="flex items-center gap-2 text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/20 p-3 rounded-lg border border-amber-200/40">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground bg-white/[0.04] p-3 rounded-lg border border-white/10">
               <HelpCircle className="h-4 w-4 shrink-0" />
               <span>No customers matched this query. Try adjusting your description to broaden search criteria.</span>
             </div>
