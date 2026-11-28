@@ -2,10 +2,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Sidebar } from "./Sidebar";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, AlertCircle, X, Info } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 interface Toast {
   id: string;
@@ -15,8 +16,17 @@ interface Toast {
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isLanding = pathname === "/";
+  const router = useRouter();
+  const { user, isLoading, error, refresh } = useAuth();
+  const isPublicPage = pathname === "/" || pathname === "/login" || pathname === "/signup";
+  const requiresAuth = !isPublicPage;
   const [toasts, setToasts] = useState<Toast[]>([]);
+
+  useEffect(() => {
+    if (requiresAuth && !isLoading && !error && !user) {
+      router.replace("/login");
+    }
+  }, [requiresAuth, isLoading, error, user, router]);
 
   useEffect(() => {
     function handleToast(e: Event) {
@@ -40,9 +50,32 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full relative">
-      {!isLanding && <Sidebar />}
-      <div className={cn("flex-1 flex flex-col min-h-screen min-w-0", !isLanding && "pb-20 md:ml-64 md:pb-0")}>
-        {children}
+      {!isPublicPage && user && <Sidebar />}
+      <div className={cn("flex-1 flex flex-col min-h-screen min-w-0", !isPublicPage && user && "pb-20 md:ml-64 md:pb-0")}>
+        {requiresAuth && isLoading ? (
+          <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
+            Checking your session...
+          </div>
+        ) : requiresAuth && error ? (
+          <div className="flex flex-1 items-center justify-center p-6">
+            <div className="max-w-md space-y-4 rounded-2xl border border-border bg-card p-6 text-center">
+              <p className="text-sm text-muted-foreground">{error}</p>
+              <button
+                type="button"
+                onClick={() => void refresh()}
+                className="text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+              >
+                Retry
+              </button>
+            </div>
+          </div>
+        ) : requiresAuth && !user ? (
+          <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
+            Redirecting to login...
+          </div>
+        ) : (
+          children
+        )}
       </div>
 
       {/* Floating Toasts container */}

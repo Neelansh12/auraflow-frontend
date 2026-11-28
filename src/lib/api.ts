@@ -8,6 +8,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 export const api = axios.create({
   baseURL: `${BASE_URL}/api`,
   timeout: 30000, // 30s — Gemini calls can be slow
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },

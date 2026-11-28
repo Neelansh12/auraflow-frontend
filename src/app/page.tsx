@@ -3,6 +3,8 @@
 
 import Link from "next/link";
 import { Sparkles, Users, Target, Megaphone, BarChart3, Bot, ArrowRight, CheckCircle2, Shield, Heart } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { showToast } from "@/lib/toast";
 import { Button } from "@/components/ui/button";
 
 const FEATURES = [
@@ -62,9 +64,21 @@ const STEPS = [
 ];
 
 export default function Home() {
+  const { user, logout } = useAuth();
   const scrollFeatures = () => {
     document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  async function handleLogout() {
+    try {
+      await logout();
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Unable to log out. Please try again.", "error");
+    }
+  }
+
+  const entryHref = user ? "/dashboard" : "/login";
+  const entryLabel = user ? "Open Dashboard" : "Login";
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
@@ -80,12 +94,27 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <Link href="/dashboard">
-              <Button size="sm" className="font-semibold text-sm cursor-pointer bg-primary hover:bg-primary/95">
-                Enter Demo
-              </Button>
-            </Link>
+          <div className="flex items-center gap-3">
+            {user ? (
+              <>
+                <span className="max-w-[140px] truncate text-sm font-medium text-foreground sm:max-w-none">
+                  Hi {user.name}!
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link href="/login">
+                <Button size="sm" className="font-semibold text-sm cursor-pointer bg-primary hover:bg-primary/95">
+                  Login
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -114,9 +143,9 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link href="/dashboard">
+            <Link href={entryHref}>
               <Button size="lg" className="h-12 rounded-xl border-0 px-8 text-sm font-semibold shadow-[0_8px_28px_rgba(255,255,255,0.08)]">
-                Enter Demo <ArrowRight className="ml-2 h-4 w-4" />
+                {entryLabel} <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
               <Button variant="outline" size="lg" onClick={scrollFeatures} className="h-12 rounded-xl border-white/12 bg-white/[0.035] px-8 text-sm font-medium hover:bg-white/[0.07]">

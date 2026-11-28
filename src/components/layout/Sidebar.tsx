@@ -14,8 +14,12 @@ import {
   BarChart3,
   Bot,
   Sparkles,
+  LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { useRouter } from "next/navigation";
+import { showToast } from "@/lib/toast";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -29,6 +33,17 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, logout } = useAuth();
+
+  async function handleLogout() {
+    try {
+      await logout();
+      router.replace("/");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Unable to log out. Please try again.", "error");
+    }
+  }
 
   return (
     <aside className="mobile-bottom-nav fixed inset-x-0 bottom-0 top-auto z-40 flex h-16 w-full flex-row border-t border-border bg-card/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_36px_rgba(0,0,0,0.28)] backdrop-blur-2xl md:inset-y-0 md:right-auto md:h-screen md:w-64 md:flex-col md:border-r md:border-t-0 md:pb-0 md:shadow-none">
@@ -67,10 +82,24 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="hidden border-t border-border/80 px-6 py-4 md:block">
+      <div className="mt-auto hidden border-t border-border/80 px-6 py-4 md:block">
         <p className="text-xs text-muted-foreground">
           Powered by Gemini 2.5 Flash
         </p>
+        {user && (
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <span className="truncate text-sm font-medium text-foreground">{user.name}</span>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              aria-label="Logout"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <LogOut className="h-4 w-4" />
+              Logout
+            </button>
+          </div>
+        )}
       </div>
     </aside>
   );
